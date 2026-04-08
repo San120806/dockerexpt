@@ -1,17 +1,12 @@
-const mysql = require('mysql2');
 
-const connection = mysql.createConnection({
-    host:"3.110.31.77",
-    user:"appuser",
-    password:"Password@123",
-    database:"student_db",
+
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => {
+    res.send('Hello World!');
+});
+app.listen(3000, () => {
+    console.log('Server is running on port 3000');
 });
 
-connection.connect((err)=>{
-    if(err){
-        console.log("Error connecting to database", err);
-        return;
 
-    }
-    console.log("Connected to database");
-})
